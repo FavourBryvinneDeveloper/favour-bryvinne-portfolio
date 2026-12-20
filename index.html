@@ -1,4 +1,3 @@
--
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,69 +11,143 @@
 
     <link rel="stylesheet" href="style.css">
 
-    <style>
-        /* CHRISTMAS AND NEW YEAR DECORATIONS */
-
+<style>
+        /* TEMPORARY FESTIVE LOOK: metallic balloon greeting + colourful lights */
         #holiday-decoration {
             display: none;
             position: relative;
+            isolation: isolate;
             overflow: hidden;
+            padding: 30px 16px 26px;
             text-align: center;
-            padding: 15px 10px;
-            background: linear-gradient(110deg, #102d22, #185b3b, #102d22);
-            color: #ffffff;
-            border-bottom: 3px solid #d4ad48;
+            background:
+                radial-gradient(ellipse at 50% 0%, rgba(255, 204, 87, .13), transparent 55%),
+                linear-gradient(180deg, rgba(9, 12, 22, .96), rgba(12, 15, 26, .72));
+            border-bottom: 1px solid rgba(255, 204, 87, .32);
         }
-
-        #holiday-decoration.active {
+        #holiday-decoration.active { display: block; }
+        .balloon-greeting {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            margin: 12px auto 0;
+            max-width: 1000px;
+            font-family: Georgia, "Times New Roman", serif;
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: .045em;
+        }
+        .balloon-line {
             display: block;
+            font-size: clamp(25px, 5vw, 58px);
+            white-space: normal;
         }
-
-        #holiday-decoration h2 {
-            font-size: 19px;
-            margin: 5px;
-            color: #ffffff;
+        .balloon-line.small { font-size: clamp(21px, 4.1vw, 45px); }
+        .foil-letter {
+            display: inline-block;
+            padding: 0 .012em;
+            color: #f8df86;
+            background: linear-gradient(110deg,
+                #8d5a08 0%, #fff2a8 13%, #d69c22 24%,
+                #fff8c9 38%, #b8790d 52%, #ffe58a 67%,
+                #9a650d 82%, #fff0a1 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 0 #6e4708)
+                    drop-shadow(0 4px 5px rgba(0,0,0,.7))
+                    drop-shadow(0 0 9px rgba(255,205,77,.38));
+            transform: rotate(var(--tilt, 0deg));
+            text-shadow: 0 0 1px rgba(255,255,255,.4);
         }
-
-        #holiday-decoration p {
-            margin: 5px;
+        .foil-letter:nth-child(3n) { --tilt: -3deg; }
+        .foil-letter:nth-child(3n + 1) { --tilt: 2deg; }
+        .foil-letter:nth-child(4n) { transform: translateY(-3px) rotate(-1deg); }
+        .greeting-subtitle {
+            position: relative;
+            z-index: 2;
+            margin: 12px 0 0;
+            color: #f6e8bd;
             font-size: 13px;
-            color: #ffffff;
+            letter-spacing: .12em;
+            text-transform: uppercase;
         }
 
-        .holiday-lights {
-            letter-spacing: 9px;
-            font-size: 18px;
-            animation: lights-glow 2s infinite alternate;
-        }
-
-        @keyframes lights-glow {
-            from { opacity: 0.65; }
-            to { opacity: 1; }
-        }
-
-        .snowflake {
+        /* Multicoloured Christmas lights over the full dark page */
+        #festive-lights {
+            display: none;
             position: fixed;
-            top: -25px;
-            z-index: 9999;
+            inset: 0;
+            z-index: 0;
             pointer-events: none;
-            color: #ffffff;
-            text-shadow: 0 0 5px #8db9d8;
-            animation: snowfall linear forwards;
+            overflow: hidden;
+            opacity: .58;
+            background:
+                radial-gradient(ellipse at 7% 12%, rgba(255,30,55,.13), transparent 23%),
+                radial-gradient(ellipse at 88% 18%, rgba(0,210,255,.13), transparent 25%),
+                radial-gradient(ellipse at 50% 65%, rgba(255,190,0,.07), transparent 35%),
+                radial-gradient(ellipse at 14% 86%, rgba(0,255,120,.10), transparent 23%),
+                radial-gradient(ellipse at 93% 82%, rgba(255,20,70,.10), transparent 22%);
+        }
+        #festive-lights.active { display: block; }
+        .light-strand {
+            position: absolute;
+            left: -3%;
+            width: 106%;
+            height: 78px;
+            border-top: 2px solid rgba(20, 20, 25, .85);
+            border-radius: 50%;
+            filter: drop-shadow(0 0 2px rgba(255,255,255,.12));
+        }
+        .light-strand.top { top: 3px; transform: rotate(2deg); }
+        .light-strand.bottom { bottom: 2px; transform: rotate(-2deg); opacity: .55; }
+        .light-bulb {
+            position: absolute;
+            top: -5px;
+            width: 12px;
+            height: 19px;
+            border-radius: 45% 45% 55% 55%;
+            background: var(--bulb);
+            box-shadow: 0 0 7px 3px var(--glow), 0 0 20px 7px var(--glow);
+            animation: bulb-twinkle var(--blink, 1.8s) ease-in-out infinite alternate;
+        }
+        .light-bulb::before {
+            content: "";
+            position: absolute;
+            top: -4px;
+            left: 3px;
+            width: 6px;
+            height: 5px;
+            border-radius: 2px 2px 0 0;
+            background: #262626;
+        }
+        .light-bulb:nth-child(4n + 1) { --bulb:#ff344f; --glow:rgba(255,35,70,.85); }
+        .light-bulb:nth-child(4n + 2) { --bulb:#28d9ff; --glow:rgba(35,210,255,.85); }
+        .light-bulb:nth-child(4n + 3) { --bulb:#ffd33d; --glow:rgba(255,205,35,.9); }
+        .light-bulb:nth-child(4n) { --bulb:#35f28a; --glow:rgba(35,255,125,.85); }
+        @keyframes bulb-twinkle {
+            from { opacity: .55; filter: brightness(.8); }
+            to { opacity: 1; filter: brightness(1.45); }
         }
 
-        @keyframes snowfall {
-            to {
-                transform: translateY(110vh) rotate(360deg);
-                opacity: 0.2;
-            }
+        body.festive-on > header,
+        body.festive-on > main,
+        body.festive-on > footer,
+        body.festive-on > #holiday-decoration {
+            position: relative;
+            z-index: 1;
         }
-
+        @media (max-width: 600px) {
+            #holiday-decoration { padding: 25px 8px 20px; }
+            .balloon-line { letter-spacing: .015em; }
+            .greeting-subtitle { font-size: 10px; letter-spacing: .06em; }
+            .light-bulb { width: 9px; height: 14px; }
+        }
         @media (prefers-reduced-motion: reduce) {
-            .snowflake,
-            .holiday-lights {
-                animation: none;
-            }
+            .light-bulb { animation: none; }
         }
     </style>
 </head>
@@ -95,19 +168,19 @@
         </nav>
     </header>
 
-    <!-- TEMPORARY CHRISTMAS DECORATION -->
-
-    <div id="holiday-decoration">
-        <div class="holiday-lights">
-            🎄 ✨ 🎅 ✨ 🎄
+    <!-- TEMPORARY FESTIVE GREETING -->
+    <div id="holiday-decoration" aria-label="Merry Christmas and Happy New Year">
+        <div class="balloon-greeting" aria-hidden="true">
+            <span class="balloon-line" id="merry-line"></span>
+            <span class="balloon-line small" id="christmas-line"></span>
+            <span class="balloon-line small" id="happy-line"></span>
+            <span class="balloon-line" id="newyear-line"></span>
         </div>
-
-        <h2>Merry Christmas & Happy New Year!</h2>
-
-        <p>
-            Wishing you a joyful festive season filled with new ideas,
-            opportunities and success.
-        </p>
+        <p class="greeting-subtitle">Wishing you a joyful festive season</p>
+    </div>
+    <div id="festive-lights" aria-hidden="true">
+        <div class="light-strand top"></div>
+        <div class="light-strand bottom"></div>
     </div>
 
     <main>
@@ -328,51 +401,55 @@
         <p>© 2026 Favour Bryvinne. Built with passion and code.</p>
     </footer>
 
-    <!-- CHRISTMAS DECORATION AUTOMATIC CONTROL -->
-
+    <!-- FESTIVE EFFECTS: active through 2 January 2027 -->
     <script>
-        const holidayStart = new Date(2026, 11, 20);
-        const holidayEnd = new Date(2027, 0, 2);
+        (function () {
+            const start = new Date(2026, 11, 20);
+            const end = new Date(2027, 0, 3); // includes 2 January
+            const now = new Date();
 
-        const today = new Date();
+            if (now >= start && now < end) {
+                document.body.classList.add("festive-on");
 
-        const holidayDecoration =
-            document.getElementById("holiday-decoration");
+                const banner = document.getElementById("holiday-decoration");
+                const lights = document.getElementById("festive-lights");
+                banner.classList.add("active");
+                lights.classList.add("active");
 
-        if (today >= holidayStart && today < holidayEnd) {
+                // Render each character as a shiny gold foil balloon-style letter.
+                const greetingLines = [
+                    ["merry-line", "MERRY"],
+                    ["christmas-line", "CHRISTMAS"],
+                    ["happy-line", "HAPPY"],
+                    ["newyear-line", "NEW YEAR"]
+                ];
+                greetingLines.forEach(([id, words]) => {
+                    const target = document.getElementById(id);
+                    [...words].forEach(character => {
+                        if (character === " ") {
+                            target.appendChild(document.createTextNode(" "));
+                        } else {
+                            const letter = document.createElement("span");
+                            letter.className = "foil-letter";
+                            letter.textContent = character;
+                            target.appendChild(letter);
+                        }
+                    });
+                });
 
-            holidayDecoration.classList.add("active");
-
-            if (!window.matchMedia(
-                "(prefers-reduced-motion: reduce)"
-            ).matches) {
-
-                function createSnowflake() {
-
-                    const snowflake = document.createElement("div");
-
-                    snowflake.className = "snowflake";
-                    snowflake.textContent = "❄";
-
-                    snowflake.style.left =
-                        Math.random() * 100 + "vw";
-
-                    snowflake.style.fontSize =
-                        (10 + Math.random() * 15) + "px";
-
-                    snowflake.style.animationDuration =
-                        (5 + Math.random() * 7) + "s";
-
-                    document.body.appendChild(snowflake);
-
-                    setTimeout(() => {
-                        snowflake.remove();
-                    }, 13000);
-                }
-
-                setInterval(createSnowflake, 900);
+                // Add coloured bulbs along two subtle strands, like the reference photo.
+                document.querySelectorAll(".light-strand").forEach(strand => {
+                    for (let i = 0; i < 25; i++) {
+                        const bulb = document.createElement("span");
+                        bulb.className = "light-bulb";
+                        bulb.style.left = (2 + i * 4) + "%";
+                        bulb.style.setProperty("--blink", (1.2 + Math.random() * 1.8) + "s");
+                        bulb.style.animationDelay = (Math.random() * 1.5) + "s";
+                        strand.appendChild(bulb);
+                    }
+                });
             }
-        }
+        })();
     </script>
 
     <script src="script.js"></script>
