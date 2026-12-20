@@ -1,13 +1,82 @@
-
+-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta name="google-site-verification" content="IXw1uppjygTCHuzCpmYr7x-0JbHpCKGYVnFyTvugNEA" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <meta name="description" content="Favour Bryvinne - Python and Django Developer. Explore software projects and development skills.">
+
     <title>Favour Bryvinne | Software Developer</title>
+
     <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* CHRISTMAS AND NEW YEAR DECORATIONS */
+
+        #holiday-decoration {
+            display: none;
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 15px 10px;
+            background: linear-gradient(110deg, #102d22, #185b3b, #102d22);
+            color: #ffffff;
+            border-bottom: 3px solid #d4ad48;
+        }
+
+        #holiday-decoration.active {
+            display: block;
+        }
+
+        #holiday-decoration h2 {
+            font-size: 19px;
+            margin: 5px;
+            color: #ffffff;
+        }
+
+        #holiday-decoration p {
+            margin: 5px;
+            font-size: 13px;
+            color: #ffffff;
+        }
+
+        .holiday-lights {
+            letter-spacing: 9px;
+            font-size: 18px;
+            animation: lights-glow 2s infinite alternate;
+        }
+
+        @keyframes lights-glow {
+            from { opacity: 0.65; }
+            to { opacity: 1; }
+        }
+
+        .snowflake {
+            position: fixed;
+            top: -25px;
+            z-index: 9999;
+            pointer-events: none;
+            color: #ffffff;
+            text-shadow: 0 0 5px #8db9d8;
+            animation: snowfall linear forwards;
+        }
+
+        @keyframes snowfall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0.2;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .snowflake,
+            .holiday-lights {
+                animation: none;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -26,10 +95,28 @@
         </nav>
     </header>
 
+    <!-- TEMPORARY CHRISTMAS DECORATION -->
+
+    <div id="holiday-decoration">
+        <div class="holiday-lights">
+            🎄 ✨ 🎅 ✨ 🎄
+        </div>
+
+        <h2>Merry Christmas & Happy New Year!</h2>
+
+        <p>
+            Wishing you a joyful festive season filled with new ideas,
+            opportunities and success.
+        </p>
+    </div>
+
     <main>
+
+        <!-- HOME SECTION -->
 
         <section id="home" class="hero">
             <div class="hero-content">
+
                 <p class="intro">HELLO, I'M</p>
 
                 <h1>Favour <span>Bryvinne</span></h1>
@@ -42,25 +129,37 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="#projects" class="btn primary-btn">View My Work</a>
-                    <a href="#contact" class="btn secondary-btn">Contact Me</a>
+                    <a href="#projects" class="btn primary-btn">
+                        View My Work
+                    </a>
+
+                    <a href="#contact" class="btn secondary-btn">
+                        Contact Me
+                    </a>
                 </div>
+
             </div>
 
             <div class="hero-card">
                 <div class="code-icon">&lt;/&gt;</div>
+
                 <h3>Building Digital Solutions</h3>
+
                 <p>Turning ideas into working software.</p>
             </div>
         </section>
 
+        <!-- ABOUT SECTION -->
+
         <section id="about" class="section">
+
             <div class="section-heading">
                 <p class="section-label">GET TO KNOW ME</p>
                 <h2>About Me</h2>
             </div>
 
             <div class="about-content">
+
                 <p>
                     I'm Favour Bryvinne, an aspiring software developer
                     focused on building useful and reliable applications.
@@ -77,16 +176,21 @@
                     I'm continuously learning, improving my skills and
                     building projects that demonstrate what I can do.
                 </p>
+
             </div>
         </section>
 
+        <!-- SKILLS SECTION -->
+
         <section id="skills" class="section skills-section">
+
             <div class="section-heading">
                 <p class="section-label">WHAT I WORK WITH</p>
                 <h2>My Skills</h2>
             </div>
 
             <div class="skills-grid">
+
                 <div class="skill-card">Python</div>
                 <div class="skill-card">Django</div>
                 <div class="skill-card">Flask</div>
@@ -95,10 +199,14 @@
                 <div class="skill-card">SQLite</div>
                 <div class="skill-card">Git & GitHub</div>
                 <div class="skill-card">Excel Export</div>
+
             </div>
         </section>
 
+        <!-- PROJECTS SECTION -->
+
         <section id="projects" class="section">
+
             <div class="section-heading">
                 <p class="section-label">SOME OF MY WORK</p>
                 <h2>Featured Projects</h2>
@@ -106,7 +214,10 @@
 
             <div class="projects-grid">
 
+                <!-- PROJECT 01 -->
+
                 <article class="project-card">
+
                     <div class="project-number">PROJECT 01</div>
 
                     <h3>LeadFinder</h3>
@@ -127,9 +238,13 @@
                        target="_blank" rel="noopener noreferrer">
                         View on GitHub →
                     </a>
+
                 </article>
 
+                <!-- PROJECT 02 -->
+
                 <article class="project-card">
+
                     <div class="project-number">PROJECT 02</div>
 
                     <h3>Clothing Store Management System</h3>
@@ -150,13 +265,13 @@
                        target="_blank" rel="noopener noreferrer">
                         View on GitHub →
                     </a>
+
                 </article>
 
-            </div>
-        </section>
-
+                <!-- PROJECT 03 -->
 
                 <article class="project-card">
+
                     <div class="project-number">PROJECT 03</div>
 
                     <h3>Personal Developer Portfolio Website</h3>
@@ -178,10 +293,16 @@
                        target="_blank" rel="noopener noreferrer">
                         View on GitHub →
                     </a>
+
                 </article>
 
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
 
         <section id="contact" class="section contact-section">
+
             <div class="section-heading">
                 <p class="section-label">LET'S CONNECT</p>
                 <h2>Have a Project in Mind?</h2>
@@ -193,10 +314,12 @@
             </p>
 
             <a href="https://github.com/FavourBryvinneDeveloper"
-               target="_blank" rel="noopener noreferrer"
+               target="_blank"
+               rel="noopener noreferrer"
                class="btn primary-btn">
                 Visit My GitHub
             </a>
+
         </section>
 
     </main>
@@ -204,6 +327,53 @@
     <footer>
         <p>© 2026 Favour Bryvinne. Built with passion and code.</p>
     </footer>
+
+    <!-- CHRISTMAS DECORATION AUTOMATIC CONTROL -->
+
+    <script>
+        const holidayStart = new Date(2026, 11, 20);
+        const holidayEnd = new Date(2027, 0, 2);
+
+        const today = new Date();
+
+        const holidayDecoration =
+            document.getElementById("holiday-decoration");
+
+        if (today >= holidayStart && today < holidayEnd) {
+
+            holidayDecoration.classList.add("active");
+
+            if (!window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            ).matches) {
+
+                function createSnowflake() {
+
+                    const snowflake = document.createElement("div");
+
+                    snowflake.className = "snowflake";
+                    snowflake.textContent = "❄";
+
+                    snowflake.style.left =
+                        Math.random() * 100 + "vw";
+
+                    snowflake.style.fontSize =
+                        (10 + Math.random() * 15) + "px";
+
+                    snowflake.style.animationDuration =
+                        (5 + Math.random() * 7) + "s";
+
+                    document.body.appendChild(snowflake);
+
+                    setTimeout(() => {
+                        snowflake.remove();
+                    }, 13000);
+                }
+
+                setInterval(createSnowflake, 900);
+            }
+        }
+    </script>
 
     <script src="script.js"></script>
 
